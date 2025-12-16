@@ -1,0 +1,24 @@
+# -- Worker specs --
+# 1 vCPU 2 Cores
+# 16GB RAM
+# Storage - 100GB OS
+# Storage - 500GB Data
+machine:
+  network:
+    hostname: k8s-worker-01
+    interfaces:
+    - interface: ens18
+      addresses:
+        - 192.168.2.51/24
+      routes:
+        - network: 0.0.0.0/0
+          gateway: 192.168.2.1
+      mtu: 1500
+    nameservers:
+      - 192.168.2.25
+  time:
+    servers:
+      - time.cloudflare.com
+  kubelet:
+    extraArgs:
+      rotate-server-certificates: "true"
